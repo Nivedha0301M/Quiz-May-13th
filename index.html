@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bank Exam Quiz</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+/* ========================= */
+/* TIMER AREA */
+/* ========================= */
+
+#timer-container{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#f4f6f9;
+    padding-bottom:10px;
+}
+
+#timer{
+    background:#222;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.timer-buttons{
+    text-align:center;
+}
+
+#pauseBtn,
+#resumeBtn{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    margin:5px;
+}
+
+#pauseBtn{
+    background:#ff9800;
+    color:white;
+}
+
+#resumeBtn{
+    background:#28a745;
+    color:white;
+}
+
+.question{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question h3{
+    margin-bottom:15px;
+}
+
+.option{
+    display:block;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.option:hover{
+    background:#f0f0f0;
+}
+
+.selected{
+    background:#cfe2ff;
+    border:2px solid #0d6efd;
+}
+
+.mark-btn{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#ff9800;
+    color:white;
+}
+
+.marked{
+    background:#ffcc80 !important;
+}
+
+.review-marked{
+    background:#e0e0e0 !important;
+    border:2px solid #9e9e9e;
+}
+
+.clear-btn{
+    margin-top:10px;
+    margin-left:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#dc3545;
+    color:white;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#28a745;
+    color:white;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+.result-box{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.review-btn{
+    padding:12px 20px;
+    margin-top:20px;
+    border:none;
+    border-radius:10px;
+    background:#007bff;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.review-question{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+}
+
+.wrong{
+    color:red;
+    font-weight:bold;
+}
+
+.unanswered{
+    color:orange;
+    font-weight:bold;
+}
+
+.correct-answer{
+    background:#d4edda;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+.disabled-option{
+    pointer-events:none;
+    opacity:0.6;
+}
+
+.disabled-btn{
+    opacity:0.6;
+    cursor:not-allowed;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Bank Exam MCQ Quiz</h1>
+
+<!-- ========================= -->
+<!-- TIMER -->
+<!-- ========================= -->
+
+<div id="timer-container">
+
+    <div id="timer">
+        Time Left: 15:00
+    </div>
+
+    <div class="timer-buttons">
+
+        <button id="pauseBtn" onclick="pauseTimer()">
+            Pause
+        </button>
+
+        <button id="resumeBtn" onclick="resumeTimer()" disabled>
+            Resume
+        </button>
+
+    </div>
+
+</div>
+
+<div id="quiz"></div>
+
+<button class="submit-btn" onclick="submitQuiz()">
+Submit Quiz
+</button>
+
+</div>
+
+<script>
+
+// ===============================
+// QUESTIONS AREA
+// ===============================
+
+const questions = [
+
+
+{q:"During Prime Minister Narendra Modi’s visit to Gujarat on May 10–11, 2026, the Somnath Amrut Mahotsav was organised at Prabhas Patan in Gir Somnath district to commemorate which historic milestone associated with the Somnath Temple?", options:["500 years of temple restoration after foreign invasions","1,000 years of enduring faith and 75 years of post-Independence reconstruction","108 years of Somnath Trust administration reforms","75 years of Somnath Jyotirlinga declaration by the Government of India"], answer:1},
+
+{q:"During the Somnath Amrut Mahotsav celebrations in Gujarat, Prime Minister Narendra Modi released a commemorative postal stamp along with which specially minted coin?", options:["Rs.50 coin celebrating Ek Bharat Shreshtha Bharat","Rs.100 coin marking cultural renaissance","Rs.75 coin commemorating post-Independence reconstruction","Rs.25 coin celebrating Gujarat heritage tourism"], answer:2},
+
+{q:"Prime Minister Narendra Modi inaugurated the Sardardham Hostel in Vadodara during his Gujarat visit. The hostel project was reportedly developed at an estimated cost of:", options:["Rs.120 crore","Rs.150 crore","Rs.175 crore","Rs.210 crore"], answer:1},
+
+{q:"The Somnath Amrut Mahotsav programme attended by PM Narendra Modi in May 2026 was organised in which district of Gujarat?", options:["Junagadh","Devbhumi Dwarka","Gir Somnath","Porbandar"], answer:2},
+
+{q:"Union Minister Shivraj Singh Chouhan launched PMGSY-IV during the silver jubilee celebrations of the Pradhan Mantri Gram Sadak Yojana (PMGSY) in which district of Madhya Pradesh?", options:["Vidisha","Raisen","Sehore","Dhar"], answer:2},
+
+{q:"PMGSY-IV, launched during the silver jubilee event of the Pradhan Mantri Gram Sadak Yojana, received approval for how many roads in Madhya Pradesh?", options:["846 roads","973 roads","1,025 roads","1,117 roads"], answer:1},
+
+{q:"The approved roads under PMGSY-IV in Madhya Pradesh are expected to cover a total length of:", options:["1,876.40 kilometres","2,117.52 kilometres","2,540.18 kilometres","3,012.25 kilometres"], answer:1},
+
+{q:"What was the estimated sanctioned cost for the PMGSY-IV road projects launched in Madhya Pradesh?", options:["Rs.1,250.45 crore","Rs.1,763.08 crore","Rs.2,055.00 crore","Rs.2,540.70 crore"], answer:1},
+
+{q:"During the PMGSY silver jubilee celebrations, the “mother sanction” amount approved under PMAY-G for Madhya Pradesh was:", options:["Rs.1,250 crore","Rs.1,550 crore","Rs.2,055 crore","Rs.2,500 crore"], answer:2},
+
+{q:"Beneficiaries under the Pradhan Mantri Awas Yojana-Gramin (PMAY-G) in Madhya Pradesh can additionally avail what amount for toilet facilities?", options:["Rs.8,000","Rs.10,000","Rs.12,000","Rs.15,000"], answer:2},
+
+{q:"The Pradhan Mantri Gram Sadak Yojana (PMGSY) was originally launched on which date?", options:["January 26, 2001","August 15, 1999","December 25, 2000","October 2, 2001"], answer:2},
+
+{q:"Under the evolution of PMGSY phases, PMGSY-II primarily focused on:", options:["Construction of greenfield expressways","Rural digital connectivity","Upgradation of existing roads","Metro connectivity in semi-urban areas"], answer:2},
+
+{q:"The National Statistics Office (NSO) released the fourth series of which important labour-related publication in May 2026?", options:["Economic Census Bulletin","Consumer Employment Index","Periodic Labour Force Survey Quarterly Bulletin","National Rural Wage Assessment Report"], answer:2},
+
+{q:"According to the PLFS Quarterly Bulletin January–March 2026, India’s urban unemployment rate for persons aged 15 years and above declined to:", options:["5.8%","6.2%","6.6%","7.1%"], answer:2},
+
+{q:"The urban unemployment rate reported in the previous quarter before declining to 6.6% was:", options:["6.1%","6.4%","6.7%","7.0%"], answer:2},
+
+{q:"The Periodic Labour Force Survey (PLFS) Quarterly Bulletin is released by the National Statistics Office (NSO) functioning under which ministry?", options:["Ministry of Labour and Employment","Ministry of Finance","Ministry of Statistics and Programme Implementation","Ministry of Social Justice and Empowerment"], answer:2},
+
+{q:"According to the PLFS January–March 2026 bulletin, the Labour Force Participation Rate (LFPR) for persons aged 15 years and above in India was estimated at:", options:["52.8%","54.1%","55.5%","57.3%"], answer:2},
+
+{q:"In the PLFS January–March 2026 findings, the rural LFPR for persons aged 15 years and above stood at:", options:["55.4%","56.9%","58.2%","60.1%"], answer:2},
+
+{q:"As per the PLFS Q4 FY26 data, the urban Labour Force Participation Rate (LFPR) for persons aged 15 years and above was recorded at:", options:["48.5%","49.1%","50.2%","52.0%"], answer:2},
+
+{q:"The National Statistics Office (NSO), responsible for releasing the PLFS bulletin, was established in:", options:["2015","2017","2019","2021"], answer:2},
+
+{q:"Union Education Minister Dharmendra Pradhan inaugurated the Bhimmandali Eco Heritage Site in which state?", options:["Jharkhand","Odisha","Chhattisgarh","Andhra Pradesh"], answer:1},
+
+{q:"The Bhimmandali Eco Heritage Site inaugurated by Dharmendra Pradhan is located under which block of Sambalpur district?", options:["Bamra Block","Kuchinda Block","Naktideul Block","Jamankira Block"], answer:2},
+
+{q:"What amount was sanctioned for the development of the Bhimmandali Eco Heritage Site in Odisha?", options:["Rs.5.60 crore","Rs.6.75 crore","Rs.8.30 crore","Rs.10.25 crore"], answer:2},
+
+{q:"Alongside inaugurating the Bhimmandali Eco Heritage Site, Union Minister Dharmendra Pradhan launched which portal?", options:["Gram Panchayat Connect Portal","Panchayati Raj Samikshya Portal","Odisha Governance Review Portal","Jan Samvad Rural Dashboard"], answer:1},
+
+{q:"At the time of inauguration of the Bhimmandali Eco Heritage Site, who was serving as the Chief Minister of Odisha?", options:["Naveen Patnaik","Mohan Charan Majhi","Dharmendra Pradhan","Pratap Chandra Sarangi"], answer:1},
+
+{q:"The ‘SEHAT Mission’ launched by JP Nadda and Shivraj Singh Chouhan aims primarily to integrate:", options:["Defence technology with medical research","Agriculture, nutrition and public health","Biotechnology with pharmaceutical exports","Ayurveda with tourism promotion"], answer:1},
+
+{q:"The full form of ‘SEHAT’ Mission launched in Delhi is:", options:["Sustainable Ecosystem for Health and Technology","Scientific Education for Healthcare and Agriculture Transformation","Science Excellence for Health through Agricultural Transformation","Strategic Expansion for Holistic Agriculture and Treatment"], answer:2},
+
+{q:"The SEHAT Mission was jointly launched by the Indian Council of Agricultural Research (ICAR) and which organisation?", options:["AIIMS","NITI Aayog","ICMR","NABARD"], answer:2},
+
+{q:"The Indian Council of Agricultural Research (ICAR), associated with the SEHAT Mission, was established in:", options:["1911","1929","1947","1956"], answer:1},
+
+{q:"The headquarters of ICAR is located in:", options:["Mumbai","Hyderabad","New Delhi","Lucknow"], answer:2},
+
+{q:"The Indian Council of Medical Research (ICMR), collaborating in the SEHAT Mission, was originally established in:", options:["1905","1911","1925","1948"], answer:1},
+
+{q:"Chief Justice of India Surya Kant announced the ‘One Case One Data’ initiative with the objective of:", options:["Promoting arbitration settlements in commercial disputes","Establishing blockchain-based legal contracts","Strengthening integrated judicial data management","Digitising prison administration records"], answer:2},
+
+{q:"The AI-powered chatbot launched alongside the ‘One Case One Data’ initiative by the judiciary is named:", options:["Nyaya Setu","Su Sahay","E-Court Mitra","Nyaya Saarthi"], answer:1},
+
+{q:"The chatbot ‘Su Sahay’ launched under the judiciary initiative was developed by:", options:["C-DAC","NIC","ISRO","NIELIT"], answer:1},
+
+{q:"The ‘One Case One Data’ initiative aims to integrate information from:", options:["Only Supreme Court and High Courts","Gram Nyayalayas and Lok Adalats only","High Courts, district courts and taluka courts","Commercial tribunals and arbitration centres only"], answer:2},
+
+{q:"Confederation of Indian Industry (CII) signed an MoU with which international institution to strengthen AI governance and digital leadership?", options:["National University of Singapore Institute of Systems Science","Massachusetts Institute of Technology Sloan School","University of Oxford Digital Governance Centre","Tokyo Institute of Technology"], answer:0},
+
+{q:"The MoU between CII and NUS-ISS introduced which programme?", options:["AI for Bharat Innovation Mission","Leadership Programme on AI and Governance","Global Digital Ethics Fellowship","Smart Governance for Enterprises Initiative"], answer:1},
+
+{q:"The National University of Singapore Institute of Systems Science (NUS-ISS) was established in:", options:["1975","1981","1988","1995"], answer:1},
+
+{q:"D Y Patil International University (DYPIU), Pune signed an MoU with Dassault Systèmes to establish an advanced centre supporting which initiative?", options:["Skill India and Startup India","Smart Cities Mission","Make in India and Industry 4.0","PM Gati Shakti Programme"], answer:2},
+
+{q:"The proposed Digital Engineering and Digital Manufacturing Experience Centre under the DYPIU–Dassault Systèmes collaboration will be established at:", options:["Pimpri, Pune","Chakan, Pune","Akurdi, Pune","Hinjawadi, Pune"], answer:2},
+
+{q:"Which private defence company signed an MoU with IIT Ropar’s Defence Research and Innovation Foundation (DRIF) for indigenous defence mobility platforms?", options:["Bharat Forge Defence","Dhash Defence Systems Pvt Ltd","Tata Advanced Systems","Zen Technologies"], answer:1},
+
+{q:"The collaboration between Dhash Defence Systems and IIT Ropar-DRIF aims to develop:", options:["Naval radar surveillance systems","Quantum communication satellites","Advanced mobility and autonomous platforms","Hypersonic missile propulsion units"], answer:2},
+
+{q:"SEBI proposed the ‘GARUDA Mechanism’ to accelerate approvals related to:", options:["Mutual Fund mergers","Sovereign Gold Bond issuance","Alternative Investment Fund schemes","IPO grading frameworks"], answer:2},
+
+{q:"The expanded form of GARUDA proposed by SEBI is:", options:["Government Approved Regulatory Unified Digital Architecture","Green-Channel AIF Rollout Upon Document Acknowledgement","Governance and Risk Unified Disclosure Architecture","Green Asset Regulation for Unified Digital Access"], answer:1},
+
+{q:"Under SEBI’s proposed GARUDA framework, the rollout period for Non-Accredited Investor AIF schemes may reduce from 30 working days to:", options:["5 working days","7 working days","10 working days","15 working days"], answer:2},
+
+{q:"Moody’s Ratings, in its “Global Macro Outlook – May 2026 Update,” revised India’s GDP growth forecast for calendar year 2026 to:", options:["5.5%","5.8%","6.0%","6.5%"], answer:2},
+
+{q:"Moody’s lowered India’s GDP growth estimate for CY26 by how many basis points (bps)?", options:["40 bps","50 bps","65 bps","80 bps"], answer:3},
+
+{q:"Dr. Harvansh Chawla, appointed as Chairman of BRISEC CCI, had previously served as Chairman of which organisation?", options:["FICCI International Council","BRICS Chamber of Commerce & Industry","ASSOCHAM Global Trade Forum","Indo-Pacific Economic Council"], answer:1},
+
+{q:"The Indian Army inducted the indigenous ULPGM and AGNIKAA VTOL-1 systems from which company in Hyderabad, Telangana?", options:["Bharat Dynamics Limited","Larsen & Toubro Defence","Adani Defence & Aerospace Limited","Solar Industries Defence Systems"], answer:2},
+
+{q:"The AGNIKAA VTOL-1 inducted by the Indian Army is notable for being:", options:["India’s first underwater autonomous combat drone","India’s first FPV kamikaze drone in its category","India’s first AI-enabled stealth bomber UAV","India’s first satellite-guided anti-submarine drone"], answer:1}
+
+];
+
+// ===============================
+// VARIABLES
+// ===============================
+
+let userAnswers = new Array(questions.length).fill(null);
+
+let markedForReview = new Array(questions.length).fill(false);
+
+let submitted = false;
+
+// ===============================
+// LOAD QUIZ
+// ===============================
+
+function loadQuiz(){
+
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach((question,index)=>{
+
+        const qDiv = document.createElement("div");
+
+        qDiv.classList.add("question");
+
+        qDiv.id = `question_${index}`;
+
+        qDiv.innerHTML = `
+        <h3>Q${index+1}. ${question.q}</h3>
+        `;
+
+        question.options.forEach((option,optIndex)=>{
+
+            const opt = document.createElement("div");
+
+            opt.classList.add("option");
+
+            opt.innerText = option;
+
+            opt.onclick = ()=>selectOption(index,optIndex,opt);
+
+            opt.id = `q${index}_opt${optIndex}`;
+
+            qDiv.appendChild(opt);
+
+        });
+
+        // MARK BUTTON
+
+        const markBtn = document.createElement("button");
+
+        markBtn.innerText = "Mark For Review";
+
+        markBtn.classList.add("mark-btn");
+
+        markBtn.onclick = ()=>toggleMark(index,markBtn);
+
+        qDiv.appendChild(markBtn);
+
+        // CLEAR BUTTON
+
+        const clearBtn = document.createElement("button");
+
+        clearBtn.innerText = "Clear";
+
+        clearBtn.classList.add("clear-btn");
+
+        clearBtn.onclick = ()=>clearAnswer(index);
+
+        qDiv.appendChild(clearBtn);
+
+        quizDiv.appendChild(qDiv);
+
+    });
+
+}
+
+// ===============================
+// SELECT OPTION
+// ===============================
+
+function selectOption(qIndex,optIndex,element){
+
+    if(submitted) return;
+
+    userAnswers[qIndex] = optIndex;
+
+    const options = document.querySelectorAll(`[id^="q${qIndex}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+}
+
+// ===============================
+// MARK FOR REVIEW
+// ===============================
+
+function toggleMark(index,button){
+
+    markedForReview[index] = !markedForReview[index];
+
+    const questionBox = document.getElementById(`question_${index}`);
+
+    if(markedForReview[index]){
+
+        button.classList.add("marked");
+
+        button.innerText = "Marked For Review";
+
+        questionBox.classList.add("review-marked");
+
+    }else{
+
+        button.classList.remove("marked");
+
+        button.innerText = "Mark For Review";
+
+        questionBox.classList.remove("review-marked");
+
+    }
+
+}
+
+// ===============================
+// CLEAR ANSWER
+// ===============================
+
+function clearAnswer(index){
+
+    if(submitted) return;
+
+    userAnswers[index] = null;
+
+    const options = document.querySelectorAll(`[id^="q${index}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+}
+
+// ===============================
+// SUBMIT QUIZ
+// ===============================
+
+function submitQuiz(){
+
+    if(submitted) return;
+
+    submitted = true;
+
+    clearInterval(timer);
+
+    let score = 0;
+
+    let correctCount = 0;
+    let wrongCount = 0;
+    let unansweredCount = 0;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        if(userAns === null){
+
+            unansweredCount++;
+
+        }
+        else if(userAns === question.answer){
+
+            score += 1;
+            correctCount++;
+
+        }
+        else{
+
+            score -= 0.25;
+            wrongCount++;
+
+        }
+
+    });
+
+    let attempted = correctCount + wrongCount;
+
+    let accuracy = attempted > 0
+    ? ((correctCount/attempted)*100).toFixed(2)
+    : 0;
+
+    document.body.innerHTML = `
+
+    <div class="container">
+
+        <div class="result-box">
+
+            <h1>Quiz Submitted ✅</h1>
+
+            <h2>Total Score: ${score.toFixed(2)}</h2>
+
+            <h3>Correct Answers: ${correctCount}</h3>
+
+            <h3>Wrong Answers: ${wrongCount}</h3>
+
+            <h3>Unanswered Questions: ${unansweredCount}</h3>
+
+            <h3>Accuracy: ${accuracy}%</h3>
+
+            <button class="review-btn" onclick="reviewAnswers()">
+            Review Answers
+            </button>
+
+            <div id="reviewSection"></div>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+// ===============================
+// REVIEW ANSWERS
+// ===============================
+
+function reviewAnswers(){
+
+    const reviewSection = document.getElementById("reviewSection");
+
+    let html = `<h1 style="margin-top:40px;">Review Section</h1>`;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        let status = "";
+        let marks = "";
+
+        if(userAns === null){
+
+            status = `<span class="unanswered">Unanswered</span>`;
+            marks = `0 Marks`;
+
+        }
+        else if(userAns === question.answer){
+
+            status = `<span class="correct">Correct ✅</span>`;
+            marks = `+1 Mark`;
+
+        }
+        else{
+
+            status = `<span class="wrong">Wrong ❌</span>`;
+            marks = `-0.25 Mark`;
+
+        }
+
+        html += `
+
+        <div class="review-question">
+
+            <h3>Q${index+1}. ${question.q}</h3>
+
+            <p>${status}</p>
+
+            <p><b>Marks:</b> ${marks}</p>
+
+            <p>
+            <b>Your Answer:</b>
+            ${
+                userAns === null
+                ? "Not Attempted"
+                : question.options[userAns]
+            }
+            </p>
+
+            <div class="correct-answer">
+            <b>Correct Answer:</b>
+            ${question.options[question.answer]}
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    reviewSection.innerHTML = html;
+
+}
+
+// ===============================
+// TIMER
+// ===============================
+
+let time = 900;
+
+let timer;
+
+let isPaused = false;
+
+function startTimer(){
+
+    timer = setInterval(()=>{
+
+        if(!isPaused){
+
+            let minutes = Math.floor(time/60);
+
+            let seconds = time%60;
+
+            document.getElementById("timer").innerText =
+            `Time Left: ${minutes}:${seconds < 10 ? '0'+seconds : seconds}`;
+
+            time--;
+
+            if(time < 0){
+
+                clearInterval(timer);
+
+                alert("Time is up! Quiz auto-submitted.");
+
+                submitQuiz();
+
+            }
+
+        }
+
+    },1000);
+
+}
+
+// ===============================
+// PAUSE TIMER
+// ===============================
+
+function pauseTimer(){
+
+    if(submitted) return;
+
+    isPaused = true;
+
+    document.getElementById("pauseBtn").disabled = true;
+
+    document.getElementById("resumeBtn").disabled = false;
+
+    // Disable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.add("disabled-option");
+    });
+
+    // Disable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = true;
+        btn.classList.add("disabled-btn");
+    });
+
+}
+// ===============================
+// RESUME TIMER
+// ===============================
+
+function resumeTimer(){
+
+    if(submitted) return;
+
+    isPaused = false;
+
+    document.getElementById("pauseBtn").disabled = false;
+
+    document.getElementById("resumeBtn").disabled = true;
+
+    // Enable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.remove("disabled-option");
+    });
+
+    // Enable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = false;
+        btn.classList.remove("disabled-btn");
+    });
+
+}
+// ===============================
+
+loadQuiz();
+
+startTimer();
+
+</script>
+
+</body>
+</html>
